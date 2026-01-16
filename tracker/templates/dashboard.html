@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SMART-TRACK Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background: #94BBE9;
+            font-family: Arial;
+        }
+
+        /* Main Layout */
+        .dashboard-container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Left Column */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 25%;
+        }
+
+        /* Card Style */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+
+        .small-card {
+            height: 50%;
+        }
+
+        .center-card {
+            width: 40%;
+            position: relative;
+        }
+
+        .right-card {
+            width: 35%;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        .logout {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+        }
+
+        .summary {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .box {
+            background: #f2f2f2;
+            padding: 10px;
+            border-radius: 8px;
+            width: 50%;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #94BBE9;
+            color: white;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 26px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- LEFT SIDE (Charts) -->
+        <div class="left-column">
+            <div class="card small-card">
+                <h3>Pie Chart</h3>
+                <canvas id="pieChart"></canvas>
+            </div>
+
+            <div class="card small-card">
+                <h3>Bar Graph</h3>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+
+        <!-- CENTER CARD -->
+        <div class="card center-card">
+            <div class="logout">
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button
+                        type="submit"
+                        style="background: none; border: none; color: red; font-weight: bold; cursor: pointer;"
+                    >
+                        Logout
+                    </button>
+                </form>
+            </div>
+
+            <h2>SMART TRACK Dashboard</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <input type="text" name="title" placeholder="Title" required>
+                <input type="number" name="amount" placeholder="Amount" required>
+
+                <select name="category" required>
+                    <option>Income</option>
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Savings</option>
+                    <option>Investment</option>
+                    <option>Other</option>
+                </select>
+
+                <button>Add Transaction</button>
+            </form>
+
+            <div class="summary">
+                <div class="box">
+                    Income<br>₹{{ income }}
+                </div>
+                <div class="box">
+                    Expenses<br>₹{{ expenses }}
+                </div>
+            </div>
+
+            <div class="summary">
+                <div class="box">
+                    Savings<br>₹{{ savings }}
+                </div>
+                <div class="box">
+                    Investment<br>₹{{ investment }}
+                </div>
+            </div>
+
+            <div class="summary">
+                <div class="box" style="background:#d1f7c4; font-weight:bold;">
+                    Balance<br>₹{{ balance }}
+                </div>
+            </div>
+
+            <a href="{% url 'profile' %}" class="back-btn">← Back</a>
+
+        </div>
+
+        <!-- RIGHT CARD -->
+        <div class="card right-card">
+            <h3>Transactions</h3>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                </tr>
+
+                {% for t in transactions %}
+                <tr>
+                    <td>{{ t.id }}</td>
+                    <td>{{ t.title }}</td>
+                    <td>₹{{ t.amount }}</td>
+                    <td>{{ t.category }}</td>
+                    <td>{{ t.date|date:"d M Y" }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <h3>Manage Transactions</h3>
+
+            <table>
+                <tr>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for t in transactions %}
+                <tr>
+                    <td>{{ t.title }}</td>
+                    <td>₹{{ t.amount }}</td>
+                    <td>{{ t.category }}</td>
+                    <td>{{ t.date|date:"d M Y" }}</td>
+                    <td>
+                        <a href="{% url 'edit_transaction' t.id %}">Edit</a> |
+                        <a
+                            href="{% url 'delete_transaction' t.id %}"
+                            style="color: red;"
+                        >
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let income = {{ income }};
+        let expenses = {{ expenses }};
+        let savings = {{ savings }};
+        let investment = {{ investment }};
+
+        new Chart(document.getElementById("pieChart"), {
+            type: "pie",
+            data: {
+                labels: ["Income", "Expenses", "Savings", "Investment"],
+                datasets: [
+                    {
+                        data: [income, expenses, savings, investment],
+                        backgroundColor: ["green", "red", "blue", "orange"]
+                    }
+                ]
+            }
+        });
+
+        new Chart(document.getElementById("barChart"), {
+            type: "bar",
+            data: {
+                labels: ["Income", "Expenses", "Savings", "Investment"],
+                datasets: [
+                    {
+                        data: [income, expenses, savings, investment],
+                        backgroundColor: ["green", "red", "blue", "orange"]
+                    }
+                ]
+            }
+        });
+    </script>
+</html>

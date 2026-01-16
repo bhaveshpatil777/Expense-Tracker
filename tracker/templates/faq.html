@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+
+        /* Same background as Home/Profile */
+        background: url("/static/images/logo2.png") no-repeat center;
+        background-size: contain;
+        background-color: #f5f9ff;
+    }
+
+    /* Wrapper ensures content stays below navbar */
+    .wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 120px; /* IMPORTANT: keeps navbar + logout visible */
+        min-height: 100vh;
+    }
+
+    /* Glass-style card */
+    .card {
+        background: rgba(255, 255, 255, 0.75); /* transparency fixed */
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+
+        width: 65%;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .card h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 28px;
+    }
+
+    .faq-item {
+        margin-bottom: 18px;
+    }
+
+    .faq-item b {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    hr {
+        margin: 25px 0;
+        border: none;
+        border-top: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    .question-box {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 10px;
+        border-radius: 8px;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 10px 22px;
+        background: #16a34a;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+
+    .back-btn:hover {
+        opacity: 0.9;
+    }
+</style>
+
+<div class="wrapper">
+    <div class="card">
+
+        <h2>FAQs</h2>
+
+        <div class="faq-item">
+            <b>Q1. Is my data secure?</b>
+            <p>Yes. Each user can only access their own financial data.</p>
+        </div>
+
+        <div class="faq-item">
+            <b>Q2. Can I track savings and investments?</b>
+            <p>Yes. SMART TRACK provides separate tracking.</p>
+        </div>
+
+        <div class="faq-item">
+            <b>Q3. Can I generate reports?</b>
+            <p>Yes. You can generate PDF reports.</p>
+        </div>
+
+        <hr>
+
+        <h3>Ask Your Question</h3>
+
+        <input type="text" id="question" placeholder="Type your question here">
+        <button onclick="ask()">Submit</button>
+
+        <div id="questions"></div>
+
+        <a href="{% url 'profile' %}" class="back-btn">← Back</a>
+
+    </div>
+</div>
+
+<script>
+    function ask() {
+        let q = document.getElementById("question").value;
+
+        if (q.trim() !== "") {
+            let div = document.createElement("div");
+            div.className = "question-box";
+            div.innerText = "You asked: " + q;
+
+            document.getElementById("questions").appendChild(div);
+            document.getElementById("question").value = "";
+        }
+    }
+</script>
+
+{% endblock %}

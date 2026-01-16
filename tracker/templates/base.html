@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SMART TRACK</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #94BBE9;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px gray;
+        }
+
+        .nav-left a {
+            margin-right: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            color: black;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+        }
+
+        .user-icon {
+            background: #94BBE9;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content {
+            padding: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="nav-left">
+        <a href="{% url 'profile' %}">Home</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+        <a href="{% url 'faq' %}">FAQ</a>
+    </div>
+
+    <div class="nav-right">
+        <div class="user-info">
+            <div class="user-icon">👤</div>
+            {{ request.user.username }}
+        </div>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" style="background:none;border:none;font-weight:bold;cursor:pointer;">
+                Logout
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<div class="content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

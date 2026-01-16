@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Transaction</title>
+
+    <style>
+        body {
+            background: #94BBE9;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Edit Transaction</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <input
+            type="text"
+            name="title"
+            value="{{t.title}}"
+            required
+        >
+        
+        <input
+            type="number"
+            name="amount"
+            value="{{ t.amount }}"
+            placeholder="Amount"
+            required
+        >
+
+        <select name="category" required>
+            <option selected>{{ t.category }}</option>
+            <option>Income</option>
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Savings</option>
+            <option>Investment</option>
+            <option>Other</option>
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+</div>
+
+</body>
+</html>
